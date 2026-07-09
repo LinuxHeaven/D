@@ -1,0 +1,1536 @@
+1a. Write a Python program which takes a sorted array and remove all duplicate elements. Write the corresponding algorithm.
+Algorithm
+1.	Start 
+2.	Input the size of the array 
+3.	Input the sorted array elements 
+4.	Create an empty list called result 
+5.	Add the first element of the array into result 
+6.	Traverse the array from the second element 
+7.	Compare current element with previous element 
+8.	If the elements are different, add the current element into result 
+9.	Display the array after removing duplicates 
+10.	Stop
+Program
+n = int(input("Enter the number of elements: "))
+arr = []
+print("Enter sorted array elements:")
+for i in range(n):
+    element = int(input())
+    arr.append(element)
+result = []
+result.append(arr[0])
+for i in range(1, len(arr)):
+    if arr[i] != arr[i - 1]:
+        result.append(arr[i])
+print("Original Sorted Array:", arr)
+print("Array after removing duplicates:", result)
+O/P:
+Enter the number of elements: 8
+Enter sorted array elements:
+1
+1
+2
+2
+3
+4
+4
+5
+Original Sorted Array: [1, 1, 2, 2, 3, 4, 4, 5]
+Array after removing duplicates: [1, 2, 3, 4, 5]
+1b. Write a Python program which takes an unsorted array and remove all duplicate elements. Write the corresponding algorithm.
+Algorithm
+1.	Start 
+2.	Input the size of the array 
+3.	Input the unsorted array elements 
+4.	Create an empty list called result 
+5.	Traverse each element of the array 
+6.	Check whether the element already exists in result 
+7.	If the element is not present, add it into result 
+8.	Repeat until all elements are checked 
+9.	Display the array after removing duplicates 
+10.	Stop
+Program
+n = int(input("Enter the number of elements: "))
+arr = []
+print("Enter array elements:")
+for i in range(n):
+    element = int(input())
+    arr.append(element)
+result = []
+for i in arr:
+    if i not in result:
+        result.append(i)
+print("Original Unsorted Array:", arr)
+print("Array after removing duplicates:", result)
+O/P:
+Enter the number of elements: 9
+Enter array elements:
+4
+2
+7
+2
+4
+1
+9
+7
+5
+Original Unsorted Array: [4, 2, 7, 2, 4, 1, 9, 7, 5]
+Array after removing duplicates: [4, 2, 7, 1, 9, 5]
+
+
+
+Write a complete menu driven program in C to implement the basic operations of a Singly Linked List.
+Algorithm
+1.	Start 
+2.	Define a structure node containing: 
+•	Data field 
+•	Pointer to next node 
+3.	Initialize head = NULL 
+4.	Display menu options: 
+•	Insert at beginning 
+•	Insert at end 
+•	Delete from beginning 
+•	Delete from end 
+•	Display 
+•	Exit 
+5.	Read user choice 
+6.	Perform corresponding operation: 
+•	Create new node 
+•	Update links properly 
+•	Delete nodes when required 
+7.	Repeat menu until user chooses Exit 
+8.	Stop
+Program
+#include <stdio.h>
+#include <stdlib.h>
+struct node
+{
+    int data;
+    struct node *next;
+};
+struct node *head = NULL;
+void insertBeginning()
+{
+    struct node *newnode;
+    newnode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter value: ");
+    scanf("%d", &newnode->data);
+    newnode->next = head;
+    head = newnode;
+    printf("Node inserted at beginning.\n");
+}
+void insertEnd()
+{
+    struct node *newnode, *temp;
+    newnode = (struct node *)malloc(sizeof(struct node));
+    printf("Enter value: ");
+    scanf("%d", &newnode->data);
+    newnode->next = NULL;
+    if (head == NULL)
+    {
+        head = newnode;
+    }
+    else
+    {
+        temp = head;
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = newnode;
+    }
+    printf("Node inserted at end.\n");
+}
+void deleteBeginning()
+{
+    struct node *temp;
+    if (head == NULL)
+    {
+        printf("List is empty.\n");
+    }
+    else
+    {
+        temp = head;
+        head = head->next;
+        printf("Deleted element: %d\n", temp->data);
+        free(temp);
+    }
+}
+void deleteEnd()
+{
+    struct node *temp, *prev;
+    if (head == NULL)
+    {
+        printf("List is empty.\n");
+    }
+    else if (head->next == NULL)
+    {
+        printf("Deleted element: %d\n", head->data);
+        free(head);
+        head = NULL;
+    }
+    else
+    {
+        temp = head;
+        while (temp->next != NULL)
+        {
+            prev = temp;
+            temp = temp->next;
+        }
+        prev->next = NULL;
+        printf("Deleted element: %d\n", temp->data);
+        free(temp);
+    }
+}
+void display()
+{
+    struct node *temp;
+    if (head == NULL)
+    {
+        printf("List is empty.\n");
+    }
+    else
+    {
+        temp = head;
+        printf("Linked List: ");
+        while (temp != NULL)
+        {
+            printf("%d -> ", temp->data);
+            temp = temp->next;
+        }
+        printf("NULL\n");
+    }
+}
+int main()
+{
+    int choice;
+    while (1)
+    {
+        printf("\n");
+        printf("----- Singly Linked List -----\n");
+        printf("1. Insert at Beginning\n");
+        printf("2. Insert at End\n");
+        printf("3. Delete from Beginning\n");
+        printf("4. Delete from End\n");
+        printf("5. Display\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice)
+        {
+            case 1:
+                insertBeginning();
+                break;
+            case 2:
+                insertEnd();
+                break;
+            case 3:
+                deleteBeginning();
+                break;
+            case 4:
+                deleteEnd();
+                break;
+            case 5:
+                display();
+                break;
+            case 6:
+                exit(0);
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+    return 0;
+}
+O/P:
+----- Singly Linked List -----
+1. Insert at Beginning
+2. Insert at End
+3. Delete from Beginning
+4. Delete from End
+5. Display
+6. Exit
+
+Enter your choice: 1
+Enter value: 10
+Node inserted at beginning.
+
+Enter your choice: 2
+Enter value: 20
+Node inserted at end.
+
+Enter your choice: 5
+Linked List: 10 -> 20 -> NULL
+
+Enter your choice: 3
+Deleted element: 10
+
+Enter your choice: 5
+Linked List: 20 -> NULL
+
+
+
+
+Write a complete menu driven program in Python to implement the basic operations of a Singly Linked List.
+
+Algorithm
+Start.
+Create a Node class with:
+data
+next
+Create a SinglyLinkedList class with head = None.
+Display a menu repeatedly until the user chooses Exit.
+According to the user's choice:
+Insert at Beginning
+Create a new node.
+Point its next to the current head.
+Make it the new head.
+Insert at End
+Create a new node.
+If the list is empty, make it the head.
+Otherwise, traverse to the last node and link the new node.
+Delete from Beginning
+If the list is empty, display an appropriate message.
+Otherwise, move the head to the next node.
+Delete from End
+If the list is empty, display an appropriate message.
+If only one node exists, make the head None.
+Otherwise, traverse to the second-last node and remove the last node.
+Search
+Traverse the list.
+If the element is found, display its position.
+Otherwise, display "Not Found".
+Display
+Traverse the list and print all elements.
+Exit
+Terminate the program.
+Stop.
+
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Insert at Beginning
+    def insert_begin(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+        print("Node inserted at beginning.")
+
+    # Insert at End
+    def insert_end(self, data):
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+        else:
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            temp.next = new_node
+        print("Node inserted at end.")
+
+    # Delete from Beginning
+    def delete_begin(self):
+        if self.head is None:
+            print("Linked List is empty.")
+        else:
+            print("Deleted:", self.head.data)
+            self.head = self.head.next
+
+    # Delete from End
+    def delete_end(self):
+        if self.head is None:
+            print("Linked List is empty.")
+        elif self.head.next is None:
+            print("Deleted:", self.head.data)
+            self.head = None
+        else:
+            temp = self.head
+            while temp.next.next:
+                temp = temp.next
+            print("Deleted:", temp.next.data)
+            temp.next = None
+
+    # Search
+    def search(self, key):
+        temp = self.head
+        pos = 1
+        while temp:
+            if temp.data == key:
+                print("Element found at position", pos)
+                return
+            temp = temp.next
+            pos += 1
+        print("Element not found.")
+
+    # Display
+    def display(self):
+        if self.head is None:
+            print("Linked List is empty.")
+        else:
+            temp = self.head
+            print("Linked List:", end=" ")
+            while temp:
+                print(temp.data, end=" -> ")
+                temp = temp.next
+            print("NULL")
+
+
+# Main Program
+sll = SinglyLinkedList()
+
+while True:
+    print("\n----- MENU -----")
+    print("1. Insert at Beginning")
+    print("2. Insert at End")
+    print("3. Delete from Beginning")
+    print("4. Delete from End")
+    print("5. Search")
+    print("6. Display")
+    print("7. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        value = int(input("Enter value: "))
+        sll.insert_begin(value)
+
+    elif choice == 2:
+        value = int(input("Enter value: "))
+        sll.insert_end(value)
+
+    elif choice == 3:
+        sll.delete_begin()
+
+    elif choice == 4:
+        sll.delete_end()
+
+    elif choice == 5:
+        value = int(input("Enter value to search: "))
+        sll.search(value)
+
+    elif choice == 6:
+        sll.display()
+
+    elif choice == 7:
+        print("Program terminated.")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
+O/P
+----- MENU -----
+1. Insert at Beginning
+2. Insert at End
+3. Delete from Beginning
+4. Delete from End
+5. Search
+6. Display
+7. Exit
+
+Enter your choice: 2
+Enter value: 10
+Node inserted at end.
+
+Enter your choice: 2
+Enter value: 20
+Node inserted at end.
+
+Enter your choice: 6
+Linked List: 10 -> 20 -> NULL
+
+Enter your choice: 5
+Enter value to search: 20
+Element found at position 2
+
+Enter your choice: 4
+Deleted: 20
+
+Enter your choice: 6
+Linked List: 10 -> NULL
+
+Enter your choice: 7
+Program terminated.
+
+
+
+
+
+2a. Write a Python program to implement the basic operations of Stack. Write the corresponding algorithm.
+Algorithm
+Push Operation
+1.	Start 
+2.	Input the element to be inserted 
+3.	Add the element at the top of the stack 
+4.	Display inserted element 
+5.	Stop
+Pop Operation
+1.	Check whether stack is empty 
+2.	If empty, display “Stack Underflow” 
+3.	Otherwise remove the top element 
+4.	Display deleted element 
+5.	Stop
+Display Operation
+1.	Check whether stack is empty 
+2.	If empty, display “Stack is Empty” 
+3.	Otherwise display all stack elements from top to bottom 
+4.	Stop
+
+Program
+stack = []
+def push():
+    element = input("Enter element to push: ")
+    stack.append(element)
+    print(element, "inserted into stack")
+def pop():
+    if len(stack) == 0:
+        print("Stack Underflow")
+    else:
+        removed = stack.pop()
+        print("Removed element:", removed)
+def display():
+    if len(stack) == 0:
+        print("Stack is Empty")
+    else:
+        print("Stack elements are:")
+        for i in reversed(stack):
+            print(i)
+while True:
+    print("\n--- STACK MENU ---")
+    print("1. Push")
+    print("2. Pop")
+    print("3. Display")
+    print("4. Exit")
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        push()
+    elif choice == 2:
+        pop()
+    elif choice == 3:
+        display()
+    elif choice == 4:
+        print("Program Ended")
+        break
+    else:
+        print("Invalid Choice")
+O/P:
+--- STACK MENU ---
+1. Push
+2. Pop
+3. Display
+4. Exit
+
+Enter your choice: 1
+Enter element to push: 10
+10 inserted into stack
+
+Enter your choice: 1
+Enter element to push: 20
+20 inserted into stack
+
+Enter your choice: 3
+Stack elements are:
+20
+10
+
+Enter your choice: 2
+Removed element: 20
+2b. Write a Python program which takes a postfix expression as argument and evaluate it using Stack. Write the corresponding algorithm.
+Algorithm
+1.	Start 
+2.	Create an empty stack 
+3.	Read the postfix expression 
+4.	Scan expression from left to right 
+5.	If symbol is an operand: 
+•	Push it into stack 
+6.	If symbol is an operator: 
+•	Pop two operands from stack 
+•	Perform operation 
+•	Push result back into stack 
+7.	Repeat until expression ends 
+8.	Final element in stack is the result 
+9.	Display result 
+10.	Stop
+Program
+stack = []
+postfix = input("Enter postfix expression: ")
+for symbol in postfix:
+    if symbol.isdigit():
+        stack.append(int(symbol))
+    else:
+        operand2 = stack.pop()
+        operand1 = stack.pop()
+        if symbol == '+':
+            result = operand1 + operand2
+        elif symbol == '-':
+            result = operand1 - operand2
+        elif symbol == '*':
+            result = operand1 * operand2
+        elif symbol == '/':
+            result = operand1 / operand2
+        stack.append(result)
+print("Result of postfix expression:", stack.pop())
+O/P
+Enter postfix expression: 23*54*+9-
+Result of postfix expression: 17
+
+
+
+
+
+
+
+
+
+3a. What are the steps to inserting a new item at the head of a linked list? Write the algorithm.
+Algorithm
+1.	Start 
+2.	Create a new node 
+3.	Input the data for the new node 
+4.	Make the link of new node point to the current head 
+5.	Move head to the new node 
+6.	Display the linked list 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def insert_head(head, value):
+    new_node = Node(value)
+    new_node.link = head
+    head = new_node
+    return head
+def display(head):
+    temp = head
+    while temp:
+        print(temp.data, end=" -> ")
+        temp = temp.link
+    print("None")
+head = None
+n = int(input("Enter number of nodes: "))
+for i in range(n):
+    value = int(input("Enter node value: "))
+    head = insert_head(head, value)
+print("Linked List after insertion at head:")
+display(head)
+Output
+Enter number of nodes: 3
+Enter node value: 30
+Enter node value: 20
+Enter node value: 10
+Linked List after insertion at head:
+10 -> 20 -> 30 -> None
+3b. Suppose that p is a reference to an IntNode in a linked list, and it is not the tail node. What are the steps to removing the node after p? Write the algorithm. 
+Algorithm
+1.	Start 
+2.	Create linked list 
+3.	Input elements into linked list 
+4.	Let p refer to a node 
+5.	Check whether p and p.link are not null 
+6.	Store p.link in temporary node 
+7.	Make p.link = temp.link 
+8.	Delete temporary node 
+9.	Display updated linked list 
+10.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def display(head):
+    temp = head
+    while temp:
+        print(temp.data, end=" -> ")
+        temp = temp.link
+    print("None")
+n = int(input("Enter number of nodes: "))
+head = None
+temp = None
+for i in range(n):
+    value = int(input("Enter node value: "))
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        temp = new_node
+    else:
+        temp.link = new_node
+        temp = new_node
+print("Original Linked List:")
+display(head)
+p = head
+if p is not None and p.link is not None:
+    delete_node = p.link
+    p.link = delete_node.link
+    del delete_node
+print("Linked List after deletion:")
+display(head)
+Output
+Enter number of nodes: 3
+Enter node value: 10
+Enter node value: 20
+Enter node value: 30
+Original Linked List:
+10 -> 20 -> 30 -> None
+Linked List after deletion:
+10 -> 30 -> None
+4. Suppose we are using the usual IntNode structure (with instance variables called data and link). Your program is using an IntNode variable called head to refer to the first node of a linked list (or head is null for the empty list). Write a few lines of Python code that will print all the prime numbers on the list. 
+Algorithm
+1.	Start 
+2.	Create linked list using user input 
+3.	Traverse each node of linked list 
+4.	Check whether node data is prime 
+5.	If prime, display the number 
+6.	Repeat until end of list 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True
+def print_primes(head):
+    temp = head
+    print("Prime numbers in linked list:")
+    while temp:
+        if is_prime(temp.data):
+            print(temp.data)
+        temp = temp.link
+n = int(input("Enter number of nodes: "))
+head = None
+temp = None
+for i in range(n):
+    value = int(input("Enter node value: "))
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        temp = new_node
+    else:
+        temp.link = new_node
+        temp = new_node
+print_primes(head)
+Output
+Enter number of nodes: 5
+Enter node value: 2
+Enter node value: 4
+Enter node value: 5
+Enter node value: 9
+Enter node value: 11
+Prime numbers in linked list:
+2
+5
+11
+5. Suppose we are using the usual IntNode structure, and "locate" is referring to a node in a linked list. Write an assignment statement that will make locate refer to the next node in the list (if there is one). If there is no next node, then your assignment statement should set locate to null.
+Algorithm
+1.	Start 
+2.	Check whether locate is null 
+3.	If not null, move locate to next node 
+4.	Otherwise set locate to null 
+5.	Stop 
+Statement
+if locate is not None:
+    locate = locate.link
+else:
+    locate = None 
+6. Implement using Python codes corresponding to the following method as a new static method for the IntNode structure. 
+public static int count42s(IntNode head) 
+// Precondition: head is the head reference of a linked list. 
+// The list might be empty or it might be non-empty. 
+// Postcondition: The return value is the number of occurrences 
+// of 42 in the data field of a node on the linked list. 
+// The list itself is unchanged. 
+Algorithm
+1.	Start 
+2.	Create linked list using user input 
+3.	Initialize count = 0 
+4.	Traverse linked list 
+5.	If node data is 42, increment count 
+6.	Continue until end of list 
+7.	Display count 
+8.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def count42s(head):
+    count = 0
+    temp = head
+    while temp:
+        if temp.data == 42:
+            count += 1
+        temp = temp.link
+    return count
+n = int(input("Enter number of nodes: "))
+head = None
+temp = None
+for i in range(n):
+    value = int(input("Enter node value: "))
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        temp = new_node
+    else:
+        temp.link = new_node
+        temp = new_node
+print("Number of 42s:", count42s(head))
+Output
+Enter number of nodes: 5
+Enter node value: 42
+Enter node value: 10
+Enter node value: 42
+Enter node value: 50
+Enter node value: 42
+Number of 42s: 3
+7. Implement using Python codes corresponding to the following method as a new static method for the IntNode structure. 
+public static boolean has42(IntNode head) 
+// Precondition: head is the head reference of a linked list. 
+// The list might be empty or it might be non-empty. 
+// Postcondition: The return value is true if the list has at least 
+// one occurrence of the number 42 in the data part of a node. 
+Algorithm
+1.	Start 
+2.	Create linked list using user input 
+3.	Traverse linked list 
+4.	If node data is 42, return True 
+5.	Otherwise continue traversal 
+6.	If traversal ends, return False 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def has42(head):
+    temp = head
+    while temp:
+        if temp.data == 42:
+            return True
+        temp = temp.link
+    return False
+n = int(input("Enter number of nodes: "))
+head = None
+temp = None
+for i in range(n):
+    value = int(input("Enter node value: "))
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        temp = new_node
+    else:
+        temp.link = new_node
+        temp = new_node
+print("Does list contain 42?", has42(head))
+Output
+Enter number of nodes: 3
+Enter node value: 10
+Enter node value: 25
+Enter node value: 42
+Does list contain 42? True
+8. Implement using Python codes corresponding to the following method as a new method for the IntNode structure. 
+public static boolean all42s(IntNode head) 
+// Precondition: head is the head reference of a linked list. 
+// The list might be empty or it might be non-empty. 
+// Postcondition: The return value is true if every node in the 
+// list contains 42 in the data part. NOTE: If the list is empty, 
+// then the method returns
+Algorithm
+1.	Start 
+2.	Create linked list using user input 
+3.	Traverse linked list 
+4.	If any node does not contain 42, return False 
+5.	Otherwise continue traversal 
+6.	If all nodes contain 42, return True 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.link = None
+def all42s(head):
+    temp = head
+    while temp:
+        if temp.data != 42:
+            return False
+        temp = temp.link
+    return True
+n = int(input("Enter number of nodes: "))
+head = None
+temp = None
+for i in range(n):
+    value = int(input("Enter node value: "))
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        temp = new_node
+    else:
+        temp.link = new_node
+        temp = new_node
+print("Are all nodes 42?", all42s(head))
+Output
+Enter number of nodes: 3
+Enter node value: 42
+Enter node value: 42
+Enter node value: 42
+Are all nodes 42? True
+
+
+
+
+
+
+
+5a. Write a Python program to convert an infix expression into postfix expression.
+Algorithm
+1.	Start 
+2.	Input the infix expression 
+3.	Create an empty stack and postfix string 
+4.	Scan expression from left to right 
+5.	If symbol is operand, add it to postfix 
+6.	If symbol is ‘(’, push into stack 
+7.	If symbol is ‘)’, pop elements until ‘(’ is found 
+8.	If symbol is operator: 
+o	Pop operators of higher or equal precedence 
+o	Push current operator into stack 
+9.	Repeat until expression ends 
+10.	Pop remaining operators from stack 
+11.	Display postfix expression 
+12.	Stop 
+Program
+# Function for precedence
+def precedence(op):
+    if op == '+' or op == '-':
+        return 1
+    elif op == '*' or op == '/':
+        return 2
+    elif op == '^':
+        return 3
+    return 0
+infix = input("Enter infix expression: ")
+stack = []
+postfix = ""
+for symbol in infix:
+    if symbol.isalnum():
+        postfix += symbol
+    elif symbol == '(':
+        stack.append(symbol)
+    elif symbol == ')':
+        while stack and stack[-1] != '(':
+            postfix += stack.pop()
+        stack.pop()
+    else:
+        while stack and precedence(stack[-1]) >= precedence(symbol):
+            postfix += stack.pop()
+        stack.append(symbol)
+while stack:
+    postfix += stack.pop()
+print("Postfix Expression:", postfix)
+Output
+Enter infix expression: A+B*C-D
+Postfix Expression: ABC*+D-
+5b. Write a Python program to evaluate a postfix expression.
+Algorithm
+1.	Start 
+2.	Input postfix expression 
+3.	Create empty stack 
+4.	Scan expression from left to right 
+5.	If operand, push into stack 
+6.	If operator: 
+o	Pop two operands 
+o	Perform operation 
+o	Push result back into stack 
+7.	Repeat until expression ends 
+8.	Final stack element is the result 
+9.	Display result 
+10.	Stop 
+Program
+stack = []
+postfix = input("Enter postfix expression: ")
+for symbol in postfix:
+    if symbol.isdigit():
+        stack.append(int(symbol))
+    else:
+        operand2 = stack.pop()
+        operand1 = stack.pop()
+        if symbol == '+':
+            result = operand1 + operand2
+        elif symbol == '-':
+            result = operand1 - operand2
+        elif symbol == '*':
+            result = operand1 * operand2
+        elif symbol == '/':
+            result = operand1 / operand2
+        stack.append(result)
+print("Result =", stack.pop())
+Output
+Enter postfix expression: 23*54*+9-
+Result = 17
+5c. Write a C program to create a linked list to contain the vowels ‘a’, ‘e’, ‘i’, ‘o’, ‘u’ i the data field of the nodes.
+Algorithm
+1.	Start 
+2.	Create node structure with data and next pointer 
+3.	Create nodes for vowels a, e, i, o, u 
+4.	Link each node with next node 
+5.	Traverse the linked list 
+6.	Display all vowels 
+7.	Stop 
+Program
+#include <stdio.h>
+#include <stdlib.h>
+struct node
+{
+    char data;
+    struct node *next;
+};
+int main()
+{
+    struct node *head, *second, *third, *fourth, *fifth;
+    head = (struct node *)malloc(sizeof(struct node));
+    second = (struct node *)malloc(sizeof(struct node));
+    third = (struct node *)malloc(sizeof(struct node));
+    fourth = (struct node *)malloc(sizeof(struct node));
+    fifth = (struct node *)malloc(sizeof(struct node));
+    head->data = 'a';
+    second->data = 'e';
+    third->data = 'i';
+    fourth->data = 'o';
+    fifth->data = 'u';
+    head->next = second;
+    second->next = third;
+    third->next = fourth;
+    fourth->next = fifth;
+    fifth->next = NULL;
+    struct node *temp = head;
+    printf("Linked List of Vowels:\n");
+    while(temp != NULL)
+    {
+        printf("%c -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL");
+    return 0;
+}
+Output
+Linked List of Vowels:
+a -> e -> i -> o -> u -> NULL 
+5d. Write a C program to delete the first node that contains an integer data item of a single linked list.
+Algorithm
+1.	Start 
+2.	Create a linked list using user input 
+3.	Input the element to be deleted 
+4.	Check whether head node contains the element 
+5.	If yes: 
+o	Move head to next node 
+o	Delete old head node 
+6.	Otherwise traverse the list 
+7.	Find first occurrence of element 
+8.	Adjust links to remove node 
+9.	Delete node 
+10.	Display updated linked list 
+11.	Stop 
+Program
+#include <stdio.h>
+#include <stdlib.h>
+struct node
+{
+    int data;
+    struct node *next;
+};
+void display(struct node *head)
+{
+    struct node *temp = head;
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+int main()
+{
+    struct node *head = NULL, *temp = NULL, *newnode;
+    int n, value, item;
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+    for(int i = 0; i < n; i++)
+    {
+        newnode = (struct node *)malloc(sizeof(struct node));
+        printf("Enter node value: ");
+        scanf("%d", &value);
+        newnode->data = value;
+        newnode->next = NULL;
+        if(head == NULL)
+        {
+            head = newnode;
+            temp = newnode;
+        }
+        else
+        {
+            temp->next = newnode;
+            temp = newnode;
+        }
+    }
+    printf("Original Linked List:\n");
+    display(head);
+    printf("Enter element to delete: ");
+    scanf("%d", &item);
+    temp = head;
+    struct node *prev = NULL;
+    if(head != NULL && head->data == item)
+    {
+        head = head->next;
+        free(temp);
+    }
+    else
+    {
+        while(temp != NULL && temp->data != item)
+        {
+            prev = temp;
+            temp = temp->next;
+        }
+
+        if(temp != NULL)
+        {
+            prev->next = temp->next;
+            free(temp);
+        }
+    }
+    printf("Linked List after deletion:\n");
+    display(head);
+    return 0;
+}
+Output
+Enter number of nodes: 5
+Enter node value: 10
+Enter node value: 20
+Enter node value: 30
+Enter node value: 40
+Enter node value: 50
+Original Linked List:
+10 -> 20 -> 30 -> 40 -> 50 -> NULL
+Enter element to delete: 30
+Linked List after deletion:
+10 -> 20 -> 40 -> 50 -> NULL
+
+
+
+
+
+
+5c. Write a Python program to create a linked list to contain the vowels ‘a’, ‘e’, ‘i’, ‘o’, ‘u’ i the data field of the nodes.
+
+Algorithm
+Start.
+Create a Node class with:
+data
+next
+Create a list of vowels: ['a', 'e', 'i', 'o', 'u'].
+Create the first node as the head.
+Traverse the vowel list:
+Create a new node for each vowel.
+Link the previous node to the new node.
+Traverse the linked list from the head.
+Display the data of each node.
+Stop.
+
+Program
+# Node class
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Create linked list with vowels
+vowels = ['a', 'e', 'i', 'o', 'u']
+
+head = Node(vowels[0])
+current = head
+
+for ch in vowels[1:]:
+    new_node = Node(ch)
+    current.next = new_node
+    current = new_node
+
+# Display the linked list
+print("Linked List of Vowels:")
+
+temp = head
+while temp is not None:
+    print(temp.data, end=" -> ")
+    temp = temp.next
+
+print("NULL")
+
+O/P
+Linked List of Vowels:
+a -> e -> i -> o -> u -> NULL
+
+
+5d. Write a Python program to delete the first node that contains an integer data item of a single linked list.
+
+Algorithm
+Start.
+Create a Node class with data and next.
+Create the linked list by taking user input.
+If the linked list is empty, display a message and stop.
+Store the data of the first node.
+Move the head pointer to the next node.
+Display the deleted node.
+Traverse the remaining linked list and display its elements.
+Stop.
+
+Program
+# Node class
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Create Linked List
+n = int(input("Enter the number of nodes: "))
+
+head = None
+tail = None
+
+for i in range(n):
+    data = int(input("Enter integer data: "))
+    new_node = Node(data)
+
+    if head is None:
+        head = new_node
+        tail = new_node
+    else:
+        tail.next = new_node
+        tail = new_node
+
+# Delete the first node
+if head is None:
+    print("Linked List is empty.")
+else:
+    print("Deleted node:", head.data)
+    head = head.next
+
+# Display the updated linked list
+print("Linked List after deletion:")
+
+temp = head
+if temp is None:
+    print("NULL")
+else:
+    while temp:
+        print(temp.data, end=" -> ")
+        temp = temp.next
+    print("NULL")
+
+O/P
+Enter the number of nodes: 5
+Enter integer data: 10
+Enter integer data: 20
+Enter integer data: 30
+Enter integer data: 40
+Enter integer data: 50
+
+Deleted node: 10
+Linked List after deletion:
+20 -> 30 -> 40 -> 50 -> NULL
+
+
+
+
+
+
+
+6a. Write a Python program that implements stack as a linked list.
+Algorithm
+1.	Start 
+2.	Create a Node class with data and link fields 
+3.	Initialize top as None 
+4.	For Push: 
+o	Create a new node 
+o	Insert at beginning 
+o	Update top 
+5.	For Pop: 
+o	Check whether stack is empty 
+o	Remove first node 
+o	Update top 
+6.	Display all stack elements 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+class Stack:
+    def __init__(self):
+        self.top = None
+    def push(self, value):
+        new_node = Node(value)
+        new_node.next = self.top
+        self.top = new_node
+    def pop(self):
+        if self.top is None:
+            print("Stack Underflow")
+        else:
+            print("Deleted:", self.top.data)
+            self.top = self.top.next
+    def display(self):
+        temp = self.top
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("None")
+s = Stack()
+n = int(input("Enter number of elements: "))
+for i in range(n):
+    value = int(input("Enter value: "))
+    s.push(value)
+print("Stack:")
+s.display()
+s.pop()
+print("After Pop:")
+s.display()
+Output
+Enter number of elements: 3
+Enter value: 10
+Enter value: 20
+Enter value: 30
+
+Stack:
+30 -> 20 -> 10 -> None
+
+Deleted: 30
+
+After Pop:
+20 -> 10 -> None
+6b. Write a Python program that implements queue as a linked list. 
+Algorithm
+1.	Start 
+2.	Create Node class 
+3.	Maintain front and rear pointers 
+4.	Insert at rear (Enqueue) 
+5.	Delete from front (Dequeue) 
+6.	Display queue 
+7.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+front = None
+rear = None
+def enqueue(value):
+    global front, rear
+    new_node = Node(value)
+    if front is None:
+        front = rear = new_node
+    else:
+        rear.next = new_node
+        rear = new_node
+def dequeue():
+    global front
+    if front is None:
+        print("Queue Underflow")
+    else:
+        print("Deleted:", front.data)
+        front = front.next
+def display():
+    temp = front
+    while temp:
+        print(temp.data, end=" -> ")
+        temp = temp.next
+    print("None")
+n = int(input("Enter number of elements: "))
+for i in range(n):
+    value = int(input("Enter value: "))
+    enqueue(value)
+print("Queue:")
+display()
+dequeue()
+print("After Dequeue:")
+display()
+Output
+Enter number of elements: 4
+Enter value: 10
+Enter value: 20
+Enter value: 30
+Enter value: 40
+
+Queue:
+10 -> 20 -> 30 -> 40 -> None
+
+Deleted: 10
+
+After Dequeue:
+20 -> 30 -> 40 -> None
+6c. Write a Python program that implements circular queue as a linked list. 
+Algorithm
+1.	Start 
+2.	Create Node class 
+3.	Maintain front and rear pointers 
+4.	Insert new node at rear 
+5.	Make rear point to front 
+6.	Traverse until rear is reached again 
+7.	Display circular queue 
+8.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+front = None
+rear = None
+n = int(input("Enter number of nodes: "))
+for i in range(n):
+    value = int(input("Enter value: "))
+    new_node = Node(value)
+    if front is None:
+        front = rear = new_node
+        rear.next = front
+    else:
+        rear.next = new_node
+        rear = new_node
+        rear.next = front
+print("Circular Queue:")
+temp = front
+while True:
+    print(temp.data, end=" -> ")
+    temp = temp.next
+    if temp == front:
+        break
+print("(Front)")
+Output
+Enter number of nodes: 4
+Enter value: 10
+Enter value: 20
+Enter value: 30
+Enter value: 40
+
+Circular Queue:
+10 -> 20 -> 30 -> 40 -> (Front)
+6d. Write a Python program that implements deque using a linked list. 
+Algorithm
+1.	Start 
+2.	Create Node class 
+3.	Insert element at front or rear 
+4.	Delete element from front or rear 
+5.	Display deque 
+6.	Stop 
+Program
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+class Deque:
+    def __init__(self):
+        self.head = None
+    def insert_front(self, value):
+        new_node = Node(value)
+        new_node.next = self.head
+        self.head = new_node
+    def insert_rear(self, value):
+        new_node = Node(value)
+        if self.head is None:
+            self.head = new_node
+            return
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+        temp.next = new_node
+    def display(self):
+        temp = self.head
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("None")
+dq = Deque()
+n = int(input("Enter number of elements: "))
+for i in range(n):
+    value = int(input("Enter value: "))
+    dq.insert_rear(value)
+print("Deque:")
+dq.display()
+value = int(input("Enter element to insert at front: "))
+dq.insert_front(value)
+print("Updated Deque:")
+dq.display()
+Output
+Enter number of elements: 3
+Enter value: 20
+Enter value: 30
+Enter value: 40
+
+Deque:
+20 -> 30 -> 40 -> None
+
+Enter element to insert at front: 10
+
+Updated Deque:
+10 -> 20 -> 30 -> 40 -> None
+6e. Write a Python program that implements a priority queue using a linked list.
+Algorithm
+1.	Start 
+2.	Create node with data and priority 
+3.	Insert nodes according to priority 
+4.	Smaller priority value gets higher priority 
+5.	Traverse and display queue 
+6.	Stop 
+Program
+class Node:
+    def __init__(self, data, priority):
+        self.data = data
+        self.priority = priority
+        self.next = None
+head = None
+n = int(input("Enter number of elements: "))
+for i in range(n):
+    data = int(input("Enter data: "))
+    priority = int(input("Enter priority: "))
+    new_node = Node(data, priority)
+    if head is None or priority < head.priority:
+        new_node.next = head
+        head = new_node
+    else:
+        temp = head
+        while temp.next and temp.next.priority <= priority:
+            temp = temp.next
+        new_node.next = temp.next
+        temp.next = new_node
+print("\nPriority Queue:")
+temp = head
+while temp:
+    print("Data =", temp.data,
+          "Priority =", temp.priority)
+    temp = temp.next
+Output
+Enter number of elements: 4
+
+Enter data: 10
+Enter priority: 3
+
+Enter data: 20
+Enter priority: 1
+
+Enter data: 30
+Enter priority: 4
+
+Enter data: 40
+Enter priority: 2
+
+Priority Queue:
+Data = 20 Priority = 1
+Data = 40 Priority = 2
+Data = 10 Priority = 3
+Data = 30 Priority = 4
+
